@@ -1,4 +1,4 @@
 ## Overview
-* [About](about)
+* [pillars](pillars)
 ## Project Pieces
 * [Javap-Parser](javap-parser)
