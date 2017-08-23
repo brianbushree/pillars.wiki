@@ -21,7 +21,7 @@ Desktop app allowing users to visualize class structure and call hierarchy of Ja
 
 ## Steps of Execution
 | Step | Weeks | Task                                                                                                         |
-|-----:|-------|--------------------------------------------------------------------------------------------------------------|
+|-----:|:-----:|--------------------------------------------------------------------------------------------------------------|
 |    1 |  1-2  | Given a directory of Java '.class' files, execute and parse javap output into Class objects holding Methods. |
 |    2 |  2-4  | For each Class object, for each method, run call-hierarchy-printer and parse/store each method's callees.    |
 |    3 |  2-5  | Using the Class objects, convert to usable hierarchy dataset and create an interactive D3 visualization.     |
