@@ -1,4 +1,3 @@
-# pillars
 Desktop app allowing users to visualize class structure and call hierarchy of Java projects.
 
 ## Resources
