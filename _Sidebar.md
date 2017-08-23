@@ -1,3 +1,3 @@
 ## Overview
-* [About](about)
+* [About](pillars)
 ## Project Pieces
