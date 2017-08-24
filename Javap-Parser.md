@@ -66,12 +66,12 @@ Array of 'Class' objects holding methods, holding callees.
 
 ## Methods
 
-    public/private ?static/final? **return-type/void** **method name**(?int, java.lang.String, ...?);
+    ?public/private? ?static? ?final? **return-type/void** **name**(?int, java.lang.String, ...?);
 
 
 ## Instance Variables (Optional)
 
-    public/private ?static/final? **type** **name**;
+    ?public/private? ?static? ?final? **type** **name**;
 
 <br/>
 
