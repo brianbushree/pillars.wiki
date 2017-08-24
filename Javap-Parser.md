@@ -23,22 +23,24 @@ Array of 'Class' objects holding methods, holding callees.
     [
         {
             'class_name' : 'TestClass'
-            'methods' :
+            'methods' : 
             [
-                'name' : 'testMethod',
-                'static' : false/true,
-                'final' : false/true,
-                'arg_types': ['int', 'String', ... ],
-                'callees': [ 'TestClass.run', 'TestClass2.test', ... ]
-            ],
-            [
-                'name' : 'testMethod2',
-                'static' : false/true,
-                'final' : false/true,
-                'arg_types': [],
-                'callees': [ 'TestClass.run' ]
-            ],
-            ...
+                {
+                    'name' : 'testMethod',
+                    'static' : false/true,
+                    'final' : false/true,
+                    'arg_types': ['int', 'String', ... ],
+                    'callees': [ 'TestClass.run', 'TestClass2.test', ... ]
+                },
+                {
+                    'name' : 'testMethod2',
+                    'static' : false/true,
+                    'final' : false/true,
+                    'arg_types': [],
+                    'callees': [ 'TestClass.run' ]
+                },
+                ...
+            ]
         },
         ...
     ]
