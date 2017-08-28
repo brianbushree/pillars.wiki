@@ -19,6 +19,7 @@ A directory, which should contain (or recursively contain) '.class' file(s).
 Array of 'Class' objects holding methods, holding callees.
 
 ### JSON Format
+```
   [ 
     {
       "name": "RandomNumber",
@@ -61,6 +62,7 @@ Array of 'Class' objects holding methods, holding callees.
     },
     ...
   ]
+```
 <br/>
 
 # Javap Output
