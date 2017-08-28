@@ -92,5 +92,3 @@ Array of 'Class' objects holding methods, holding callees.
     ?public/private? ?static? ?final? **type** **name**;
 
 <br/>
-
-# Progress
