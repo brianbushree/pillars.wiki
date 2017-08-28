@@ -20,48 +20,48 @@ Array of 'Class' objects holding methods, holding callees.
 
 ### JSON Format
 ```
-  [ 
-    {
-      "name": "RandomNumber",
-      "file": "RandomNumber.java",
-      "methods": [
-        {
-          "name": "RandomNumber",
-          "returnType": "(constructor)",
-          "args": [],
-          "callees": [],
-          "attributes": {
-            "visibility": "public",
-            "abstract": false,
-            "static": false,
-            "final": false,
-            "native": false,
-            "strictfp": false,
-            "synchronized": false
-          }
-        },
-        {
-          "name": "randomInt",
-          "returnType": "int",
-          "args": [
-            "int",
-            "int"
-          ],
-          "callees": [],
-          "attributes": {
-            "visibility": "public",
-            "abstract": false,
-            "static": true,
-            "final": false,
-            "native": false,
-            "strictfp": false,
-            "synchronized": false
-          }
+[ 
+  {
+    "name": "RandomNumber",
+    "file": "RandomNumber.java",
+    "methods": [
+      {
+        "name": "RandomNumber",
+        "returnType": "(constructor)",
+        "args": [],
+        "callees": [],
+        "attributes": {
+          "visibility": "public",
+          "abstract": false,
+          "static": false,
+          "final": false,
+          "native": false,
+          "strictfp": false,
+          "synchronized": false
         }
-      ]
-    },
-    ...
-  ]
+      },
+      {
+        "name": "randomInt",
+        "returnType": "int",
+        "args": [
+          "int",
+          "int"
+        ],
+        "callees": [],
+        "attributes": {
+          "visibility": "public",
+          "abstract": false,
+          "static": true,
+          "final": false,
+          "native": false,
+          "strictfp": false,
+          "synchronized": false
+        }
+      }
+    ]
+  },
+  ...
+]
 ```
 <br/>
 
