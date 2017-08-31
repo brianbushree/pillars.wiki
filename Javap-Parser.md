@@ -70,7 +70,7 @@ Array of 'Class' objects holding subclasses and methods, holding callees.
 
 # Javap Output
 
-***[Java keywords]***(https://en.wikipedia.org/wiki/List_of_Java_keywords)
+***[Java keywords](https://en.wikipedia.org/wiki/List_of_Java_keywords)***
 
 ### Classes
 
