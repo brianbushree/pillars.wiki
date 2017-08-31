@@ -106,7 +106,10 @@ Array of 'Class' objects holding subclasses and methods, holding callees.
 ```
 
 ## Classes
-**TODO**
+```
+/(?:^\s*)(?:(public|private)\s)?(?:(abstract)\s)?(?:(final)\s)?(?:(strictfp)\s)?class\s(\w+)\s{$/gm
+```
+***TODO:*** add interface/extends
 
 ## Methods
 ```
