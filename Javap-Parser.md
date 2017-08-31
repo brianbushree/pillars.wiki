@@ -70,6 +70,8 @@ Array of 'Class' objects holding subclasses and methods, holding callees.
 
 # Javap Output
 
+***[Java keywords]***(https://en.wikipedia.org/wiki/List_of_Java_keywords)
+
 ### Classes
 
     public class **Class** {
@@ -109,7 +111,7 @@ Array of 'Class' objects holding subclasses and methods, holding callees.
 ```
 /(?:^\s*)(?:(public|private)\s)?(?:(abstract)\s)?(?:(final)\s)?(?:(strictfp)\s)?class\s(\w+)\s{$/gm
 ```
-***TODO:*** add interface/extends
+***TODO:*** add implements/extends
 
 ## Methods
 ```
