@@ -59,7 +59,9 @@ Array of 'Class' objects holding methods, holding callees.
         }
       }
     ],
-    "subclasses": []
+    "subclasses": [
+      ...
+    ]
   },
   ...
 ]
