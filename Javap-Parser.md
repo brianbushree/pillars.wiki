@@ -97,3 +97,18 @@ Array of 'Class' objects holding subclasses and methods, holding callees.
     ?public/private? ?static? ?final? **type** **name**;
 
 <br/>
+
+# Regular Expressions
+
+## Filename
+'''
+/^Compiled from \"(.*)\"$/gm
+'''
+
+## Classes
+**TODO**
+
+## Methods
+'''
+/(?:^\s*)(?:(public|protected|private)\s)?(?:(abstract)\s)?(?:(static)\s)?(?:(final)\s)?(?:(native)\s)?(?:(strictfp)\s)?(?:(synchronized)\s)?(?:(\w+(?:\[\])?)\s)?(\w+)\((.*)\).*;$/gm
+'''
