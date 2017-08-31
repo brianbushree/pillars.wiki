@@ -16,7 +16,7 @@ For each '.class' file found in the given directory, run 'javap FileName' and us
 A directory, which should contain (or recursively contain) '.class' file(s).
 
 ## Output
-Array of 'Class' objects holding methods, holding callees.
+Array of 'Class' objects holding subclasses and methods, holding callees.
 
 ### JSON Format
 ```
@@ -83,6 +83,8 @@ Array of 'Class' objects holding methods, holding callees.
 * Anonymous classes will compile as: 'OuterClass$XXX.class' where XXX is a positive integer.
 
 * When processing each class in the selected directory, if a '$' character is present, it must be an inner class.
+
+* Place inner classes inside of each classes' subclasses array.
 
 
 ## Methods
