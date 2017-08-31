@@ -58,7 +58,8 @@ Array of 'Class' objects holding methods, holding callees.
           "synchronized": false
         }
       }
-    ]
+    ],
+    "subclasses": []
   },
   ...
 ]
