@@ -70,6 +70,25 @@ Array of 'Class' objects holding subclasses and methods, holding callees.
 
 # Javap Output
 
+Example output:
+```
+Compiled from "ArrayOperations.java"
+public class ArrayOperations extends Parent implements Test {
+  ArrayOperations();
+  public void test();
+  public static void main(java.lang.String[]);
+  private static int findMax(int[], int);
+  private static int findMin(int[], int);
+  private static int findSum(int[]);
+  private static float findAvg(int[]);
+  private static int[] reverseArray(int[]);
+  static final int[] makeOccurArray(int[], int, int);
+  static int[] makeRandomArray(int, int, int);
+  private static void printArray(int[]);
+  private static void printOccurArray(int[], int, int);
+}
+```
+
 ***[Java keywords](https://en.wikipedia.org/wiki/List_of_Java_keywords)***
 
 ### Classes
