@@ -20,26 +20,21 @@ Array of 'Class' objects holding subclasses and methods, holding callees.
 
 ### JSON Format
 ```
-[ 
+[
   {
-    "name": "RandomNumber",
-    "file": "RandomNumber.java",
+    "file": "/Users/brianbush/Desktop/lab3 test/RandomNumber.class",
+    "filebase": "RandomNumber.class",
+    "src": "RandomNumber.java",
+    "name": "test.RandomNumber",
+    "package": "test",
+    "attributes": {
+      "visibility": "public",
+      "abstract": false,
+      "final": false,
+      "strictfp": false,
+      "interface": false
+    },
     "methods": [
-      {
-        "name": "RandomNumber",
-        "returnType": "(constructor)",
-        "args": [],
-        "callees": [],
-        "attributes": {
-          "visibility": "public",
-          "abstract": false,
-          "static": false,
-          "final": false,
-          "native": false,
-          "strictfp": false,
-          "synchronized": false
-        }
-      },
       {
         "name": "randomInt",
         "returnType": "int",
@@ -60,7 +55,7 @@ Array of 'Class' objects holding subclasses and methods, holding callees.
       }
     ],
     "subclasses": [
-      ...
+       ...
     ]
   },
   ...
