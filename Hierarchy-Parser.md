@@ -11,6 +11,19 @@ For each method in each class, run call-hierarchy-printer and parse the output i
 
 <br/>
 
+# Call-hierarchy-printer Notes
+
+To execute:
+```
+java -jar "<CHP_JAR>" -m <METHOD> -s "<SRC_DIRS>" -c "<CLASSPATH>"
+```
+## Format
+**CHP_JAR** - app/hierarchy-parser/org.chp-1.0.jar
+**METHOD** - example: test.ArrayOperations.main
+**SRC_DIRS** - directories separated by spaces (NOTE: if space is present in path, replace with '\ ')
+**CLASSPATH** - paths separated by ':' character (NOTE: each dir in classpath must only contain '.class' files)
+
+<br/>
 # Input/Output
 
 ## Input
