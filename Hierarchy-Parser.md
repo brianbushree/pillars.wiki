@@ -73,5 +73,6 @@ java -jar "<CHP_JAR>" -m <METHOD> -s "<SRC_DIRS>" -c "<CLASSPATH>"
 * **CLASSPATH** - paths separated by ':' character (NOTE: each dir in classpath must only contain '.class' files)
 
 <br/>
+
 # Parsing CHP Ouput
 ...
