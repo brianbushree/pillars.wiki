@@ -71,8 +71,8 @@ java -jar "<CHP_JAR>" -m <METHOD> -s "<SRC_DIRS>" -c "<CLASSPATH>"
 * **METHOD** - example: test.ArrayOperations.main
 * **SRC_DIRS** - directories separated by spaces (NOTE: if space is present in path, replace with '\ ')
 * **CLASSPATH** - paths separated by ':' character (NOTE: each dir in classpath must only contain '.class' files)
-** For each directory, we need to make a copy of each '.class' file and its directory structure.
-** Store in '$APP_PATH$/stor/baseDir/subDir/...'
+- For each directory, we need to make a copy of each '.class' file and its directory structure.
+- Store in '$APP_PATH$/stor/baseDir/subDir/...'
 
 <br/>
 
