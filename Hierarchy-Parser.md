@@ -15,6 +15,47 @@ For each method in each class, run call-hierarchy-printer and parse the output i
 ## Input
 JSON class objects from Javap-Parser.
 
+Pass each method (plus src-dir and classpath) to call-hierarchy-printer to produce:
+
+```
+Method call hierarchy callees of test.ArrayOperations.main(java.lang.String[])
+	test.ArrayOperations.makeRandomArray(int, int, int)
+		test.RandomNumber.randomInt(int, int)
+			java.util.Random.Random
+			java.util.Random.nextInt(int)
+	java.io.PrintStream.println(java.lang.String)
+	java.io.PrintStream.print(java.lang.String)
+	test.GetInput.getInt(int)
+		java.util.Scanner.Scanner(java.io.InputStream)
+		java.util.Scanner.nextLine
+		java.lang.Integer.parseInt(java.lang.String)
+		java.io.PrintStream.print(java.lang.String)
+		java.util.Scanner.nextLine
+		java.io.PrintStream.print(java.lang.String)
+		java.util.Scanner.nextLine
+	java.io.PrintStream.println(java.lang.String)
+	test.ArrayOperations.findMax(int[], int)
+	java.io.PrintStream.println(java.lang.String)
+	test.ArrayOperations.findMin(int[], int)
+	java.io.PrintStream.println(java.lang.String)
+	test.ArrayOperations.findSum(int[])
+	java.io.PrintStream.println(java.lang.String)
+	test.ArrayOperations.findAvg(int[])
+		test.ArrayOperations.findSum(int[])
+	java.io.PrintStream.println(java.lang.String)
+	test.ArrayOperations.printArray(int[])
+		java.io.PrintStream.println
+		java.io.PrintStream.print(java.lang.String)
+	test.ArrayOperations.reverseArray(int[])
+	java.io.PrintStream.println(java.lang.String)
+	test.ArrayOperations.printArray(int[])
+	test.ArrayOperations.makeOccurArray(int[], int, int)
+	test.ArrayOperations.printOccurArray(int[], int, int)
+		java.io.PrintStream.println(java.lang.String)
+		java.io.PrintStream.print(java.lang.String)
+	java.io.PrintStream.println(java.lang.String)
+```
+
 ## Output
 Fill JSON class objects with method callees array. Each method should display in the order that it was printed. (duplicates?)
 <br/>
@@ -30,3 +71,7 @@ java -jar "<CHP_JAR>" -m <METHOD> -s "<SRC_DIRS>" -c "<CLASSPATH>"
 * **METHOD** - example: test.ArrayOperations.main
 * **SRC_DIRS** - directories separated by spaces (NOTE: if space is present in path, replace with '\ ')
 * **CLASSPATH** - paths separated by ':' character (NOTE: each dir in classpath must only contain '.class' files)
+
+<br/>
+# Parsing CHP Ouput
+...
