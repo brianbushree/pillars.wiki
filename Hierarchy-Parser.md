@@ -82,6 +82,9 @@ To correctly parse CHP Output, we have to handle these things:
 ## Only direct callees
 Avoid all lines that begin with more than one tab.
 
+## Handle '.'
+Find out what '.' means.
+
 ## Avoid 'java...'
 Avoid all calls to java.
 
