@@ -119,4 +119,4 @@ Method call hierarchy callees of test.GetInput.getInt(int, int)
 ```
 
 ## Regular Expressions
-**One tab & avoids java:** ``^\t(?!\.)(?!java)(\S*)\(\S*\)$``
+**One tab & avoids java:** ``^\t((?!java)\S*)\(.*\)$``
