@@ -89,6 +89,10 @@ Find out what '.' means.
 Avoid all calls to java.
 
 ## Duplicate method names
+CHP doesn't accept arguments with a method name so we need to filter using our method info.
+
+Need to add full_name attr to method which includes argument types.
+
 ```
 Found 3 matching methods...
 
