@@ -79,6 +79,9 @@ java -jar "<CHP_JAR>" -m <METHOD> -s "<SRC_DIRS>" -c "<CLASSPATH>"
 # Parsing CHP Ouput
 To correctly parse CHP Output, we have to handle these things:
 
+## Avoid 'java...'
+Avoid all calls to java.
+
 ## Duplicate method names
 ```
 Found 3 matching methods...
@@ -108,3 +111,6 @@ Method call hierarchy callees of test.GetInput.getInt(int, int)
 	java.io.PrintStream.print(java.lang.String)
 	java.util.Scanner.nextLine
 ```
+
+## Regular Expressions
+Avoid all java: ``^\t(?!\.)(?!java)(\S*)\(\S*\)$``
