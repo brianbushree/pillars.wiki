@@ -79,6 +79,9 @@ java -jar "<CHP_JAR>" -m <METHOD> -s "<SRC_DIRS>" -c "<CLASSPATH>"
 # Parsing CHP Ouput
 To correctly parse CHP Output, we have to handle these things:
 
+## Only direct callees
+Avoid all lines that begin with more than one tab.
+
 ## Avoid 'java...'
 Avoid all calls to java.
 
