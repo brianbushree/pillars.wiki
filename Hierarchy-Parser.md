@@ -77,4 +77,34 @@ java -jar "<CHP_JAR>" -m <METHOD> -s "<SRC_DIRS>" -c "<CLASSPATH>"
 <br/>
 
 # Parsing CHP Ouput
-...
+To correctly parse CHP Output, we have to handle these things:
+
+## Duplicate method names
+```
+Found 3 matching methods...
+
+Method call hierarchy callees of test.GetInput.getInt
+	java.util.Scanner.Scanner(java.io.InputStream)
+	java.util.Scanner.nextLine
+	java.lang.Integer.parseInt(java.lang.String)
+	java.io.PrintStream.print(java.lang.String)
+	java.util.Scanner.nextLine
+
+Method call hierarchy callees of test.GetInput.getInt(int)
+	java.util.Scanner.Scanner(java.io.InputStream)
+	java.util.Scanner.nextLine
+	java.lang.Integer.parseInt(java.lang.String)
+	java.io.PrintStream.print(java.lang.String)
+	java.util.Scanner.nextLine
+	java.io.PrintStream.print(java.lang.String)
+	java.util.Scanner.nextLine
+
+Method call hierarchy callees of test.GetInput.getInt(int, int)
+	java.util.Scanner.Scanner(java.io.InputStream)
+	java.util.Scanner.nextLine
+	java.lang.Integer.parseInt(java.lang.String)
+	java.io.PrintStream.print(java.lang.String)
+	java.util.Scanner.nextLine
+	java.io.PrintStream.print(java.lang.String)
+	java.util.Scanner.nextLine
+```
