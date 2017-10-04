@@ -91,7 +91,10 @@ Avoid all calls to java.
 ## Duplicate method names
 CHP doesn't accept arguments with a method name so we need to filter using our method info.
 
-Need to add full_name attr to method which includes argument types.
+I've added a signature to each method that will match CHP signatures. This will look like:
+
+**no args:** package.class.method
+**with args** package.class.method(int arg1, int[] otherArgs, int size)
 
 ```
 Found 3 matching methods...
