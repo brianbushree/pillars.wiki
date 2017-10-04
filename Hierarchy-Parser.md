@@ -124,4 +124,5 @@ Method call hierarchy callees of test.GetInput.getInt(int, int)
 
 ## Regular Expressions
 **Direct callees & avoid java:** ``/^\t((?!java)\S*)\(.*\)$/gm``
+
 **Direct callees & include java:** ``/^\t(\S*\(.*\))$/gm``
