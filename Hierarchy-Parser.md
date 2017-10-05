@@ -129,6 +129,6 @@ Method call hierarchy callees of test.GetInput.getInt(int, int)
 I was able to split the entire string by two newlines and process each method, looking for the entire signature followed by a newline. 
 
 ## Regular Expressions
-**Direct callees & avoid java:** ``/^\t((?!java)\S*)\(.*\)$/gm``
+**Direct callees & avoid java:** ``/^\t((?!java)\S*)(?:\(.*\))?$/gm``
 
-**Direct callees & include java:** ``/^\t(\S*\(.*\))$/gm``
+**Direct callees & include java:** ``/^\t(\S*)(?:\(.*\))?$/gm``
