@@ -83,6 +83,68 @@ To correctly parse CHP Output, we have to handle these things:
 Avoid all lines that begin with more than one tab.
 
 ## Handle '.'
+**CHP Output:**
+```
+java -jar "/Users/brianbush/Google Drive/WORK/Pillars/pillars/hierarchy-parser/org.chp-1.0.jar" -m test.GetInput.getCSVFile -s "/Users/brianbush/Desktop/lab3\ test" -c "/Users/brianbush/Google Drive/WORK/Pillars/pillars/stor/lab3 test:/Users/brianbush/Google Drive/WORK/Pillars/pillars/stor/lab3 test/test:"
+Method call hierarchy callees of test.GetInput.getCSVFile(java.lang.String)
+	java.io.PrintStream.println(java.lang.String)
+	java.io.File.File(java.lang.String)
+	.
+	java.lang.Object.Object
+	java.lang.String.toLowerCase
+	java.lang.String.endsWith(java.lang.String)
+	java.lang.String.endsWith(java.lang.String)
+	java.io.File.listFiles(java.io.FilenameFilter)
+	java.io.File.isDirectory
+	java.io.PrintStream.println(java.lang.String)
+	java.io.File.getPath
+	java.io.PrintStream.print(java.lang.String)
+	test.GetInput.getInt(int)
+		java.util.Scanner.Scanner(java.io.InputStream)
+		java.util.Scanner.nextLine
+		java.lang.Integer.parseInt(java.lang.String)
+		java.io.PrintStream.print(java.lang.String)
+		java.util.Scanner.nextLine
+		java.io.PrintStream.print(java.lang.String)
+		java.util.Scanner.nextLine
+[ '.', 'test.GetInput.getInt(int)' ]
+```
+
+** Java Method: **
+```
+	public static File getCSVFile(String csvFormat) {
+		System.out.println("\nPlease choose from one of the following text files:\n!!NOTE!! MUST BE IN THE FOLLOWING CSV FORMAT: " + csvFormat + "\n");
+
+    	File curDir = new File(".");
+
+    	// filter all non txt and csvs
+    	FilenameFilter filter = new FilenameFilter() {
+			public boolean accept(File dir, String name) {
+				String lowercaseName = name.toLowerCase();
+				if (lowercaseName.endsWith(".txt") || lowercaseName.endsWith(".csv")) {
+					return true;
+				} else {
+					return false;
+				}
+			}
+		};
+
+		// list files
+		File[] files = curDir.listFiles(filter);
+		for (int i = 1; i <= files.length; i++) {
+			File file = files[i-1];
+			if (!file.isDirectory()) {
+				System.out.println(i + "\t" + file.getPath());
+			} 
+		}
+
+		System.out.print("\nEnter choice: ");
+		int choice = getInt(files.length);
+
+		return files[choice-1];
+    }
+```
+
 Find out what '.' means.
 
 ## Avoid 'java...'
