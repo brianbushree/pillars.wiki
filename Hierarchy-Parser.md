@@ -29,7 +29,7 @@ For a user to enter/select a classpath, we should give them three options:
 3. Use classpath file (Maven/Gradle)
     * Build classpath file
         * Maven:
-          * Run this twice from (once to download dependencies, once to write classpath):
+          * Run this twice from root of maven project (next to pom.xml) (once to download dependencies, once to write classpath):
           ```
           mvn dependency:build-classpath | grep -v "^\[.*\].*" | tr '\n' ':' > this.classpath
           ```
