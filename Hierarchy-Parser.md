@@ -22,20 +22,19 @@ Here, we need a src dir to hand to CHP. This directory should contain (or recurs
 For a user to enter/select a classpath, we should give them three options:
 
 1. Use default
-    * use the path of the directory which contains the class file(s))
-2. Select each dependent
+    * use the path of the directory which contains the class file(s)
+2. Select each dependency
     * Let the user select all paths needed for a classpath using a select file/dir(s) prompt.
     * Build a classpath string with format: "file1:file2:dir".
-3. Use classpath file (Maven/Gradle)
-    * Build classpath file
+3. Build classpath file (for Maven/Gradle)
+    * **Either instruct to build/select classpath file OR ask for root directory of their project to run it for them:**
         * Maven:
           * Run this twice from root of maven project (next to pom.xml) (once to download dependencies, once to write classpath):
           ```
           mvn dependency:build-classpath | grep -v "^\[.*\].*" | tr '\n' ':' > this.classpath
           ```
         * Gradle:
-
-    * 
+    * Read contents of file to classpath string to avoid special casing '--classpath-file' flag
 
 Pass each method to call-hierarchy-printer to produce:
 
