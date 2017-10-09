@@ -112,40 +112,42 @@ Method call hierarchy callees of test.GetInput.getCSVFile(java.lang.String)
 
 ** Java Method: **
 ```
-	public static File getCSVFile(String csvFormat) {
-		System.out.println("\nPlease choose from one of the following text files:\n!!NOTE!! MUST BE IN THE FOLLOWING CSV FORMAT: " + csvFormat + "\n");
+public static File getCSVFile(String csvFormat) {
+	System.out.println("\nPlease choose from one of the following text files:\n!!NOTE!! MUST BE IN THE FOLLOWING CSV FORMAT: " + csvFormat + "\n");
 
-    	File curDir = new File(".");
+	File curDir = new File(".");
 
-    	// filter all non txt and csvs
-    	FilenameFilter filter = new FilenameFilter() {
-			public boolean accept(File dir, String name) {
-				String lowercaseName = name.toLowerCase();
-				if (lowercaseName.endsWith(".txt") || lowercaseName.endsWith(".csv")) {
-					return true;
-				} else {
-					return false;
-				}
+	// filter all non txt and csvs
+	FilenameFilter filter = new FilenameFilter() {
+		public boolean accept(File dir, String name) {
+			String lowercaseName = name.toLowerCase();
+			if (lowercaseName.endsWith(".txt") || lowercaseName.endsWith(".csv")) {
+				return true;
+			} else {
+				return false;
 			}
-		};
-
-		// list files
-		File[] files = curDir.listFiles(filter);
-		for (int i = 1; i <= files.length; i++) {
-			File file = files[i-1];
-			if (!file.isDirectory()) {
-				System.out.println(i + "\t" + file.getPath());
-			} 
 		}
+	};
 
-		System.out.print("\nEnter choice: ");
-		int choice = getInt(files.length);
+	// list files
+	File[] files = curDir.listFiles(filter);
+	for (int i = 1; i <= files.length; i++) {
+		File file = files[i-1];
+		if (!file.isDirectory()) {
+			System.out.println(i + "\t" + file.getPath());
+		} 
+	}
 
-		return files[choice-1];
-    }
+	System.out.print("\nEnter choice: ");
+	int choice = getInt(files.length);
+
+	return files[choice-1];
+}
 ```
 
-Find out what '.' means.
+Find out what '.' means...
+
+Something to do with file names? I tried using the path "../" instead of ".", but it didn't change the output.
 
 ## Avoid 'java...'
 Avoid all calls to java.
