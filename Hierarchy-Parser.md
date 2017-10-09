@@ -15,7 +15,29 @@ For each method in each class, run call-hierarchy-printer and parse the output i
 ## Input
 JSON class objects from Javap-Parser.
 
-Pass each method (plus src-dir and classpath) to call-hierarchy-printer to produce:
+### SRC Dir
+Here, we need a src dir to hand to CHP. This directory should contain (or recursively contain) all of the '.java' files. We should use a 'select directory(s)' prompt to ask from the user.
+
+### Classpath
+For a user to enter/select a classpath, we should give them three options:
+
+1. Use default
+    * use the path of the directory which contains the class file(s))
+2. Select each dependent
+    * Let the user select all paths needed for a classpath using a select file/dir(s) prompt.
+    * Build a classpath string with format: "file1:file2:dir".
+3. Use classpath file (Maven/Gradle)
+    * Build classpath file
+        * Maven:
+          * Run this twice from (once to download dependencies, once to write classpath):
+          ```
+          mvn dependency:build-classpath | grep -v "^\[.*\].*" | tr '\n' ':' > this.classpath
+          ```
+        * Gradle:
+
+    * 
+
+Pass each method to call-hierarchy-printer to produce:
 
 ```
 Method call hierarchy callees of test.ArrayOperations.main(java.lang.String[])
