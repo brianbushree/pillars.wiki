@@ -123,7 +123,7 @@ public class ArrayOperations extends Parent implements Test {
 
 ## Classes
 ```
-/(?:^\s*)(?:(public|private)\s)?(?:(abstract)\s)?(?:(final)\s)?(?:(strictfp)\s)?(class|interface)\s(\S+)\s(?:extends\s(.+)\s)?(?:implements\s(.+)\s)?{$/gm
+/(?:^\s*)(?:(public|private)\s)?(?:(abstract)\s)?(?:(final)\s)?(?:(strictfp)\s)?(class|interface)\s(\S+(?:<.*?>)?)\s(?:extends\s(\S+(?:<.*?>)?)\s)?(?:implements\s(\S+(?:<.*?>)?)\s)?{$/gm
 ```
 
 ## Methods
