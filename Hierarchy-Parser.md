@@ -34,7 +34,7 @@ For a user to enter/select a classpath, we should give them three options:
           mvn dependency:build-classpath | grep -v "^\[.*\].*" | tr '\n' ':' > this.classpath
           ```
           * **TODO:** avoid calling twice. Instead find command to pull dependencies.
-        * Gradle:
+        * **TODO:** Gradle:
             * Add this to build.gradle:
             ```
              task showClasspath << {
