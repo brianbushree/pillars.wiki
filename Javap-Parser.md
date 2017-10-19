@@ -20,7 +20,7 @@ This directory will be located in our project JSON's 'classes' attr.
 ## Output
 Array of 'Class' objects holding subclasses and methods, holding callees.
 
-This will be placed in our project JSON's 'data' attr.
+This object will be returned into our project JSON's 'data' attr.
 
 ### JSON Format
 ```
