@@ -1,16 +1,19 @@
-# Purpose
-
+# Purpose/Goal
 Ask for all necessary input before running the rest of the application.
 
-# Needed Input
+Then, store the actual project data inside this project object.
 
-## Classes Dir
+# Input/Output
+
+## Input
+
+### Classes Dir
 Here, we need a classes dir to hand to our Javap-Parser. This directory should contain (or recursively contain) all of the '.class' files that the user wants to analyze. We should use a 'select directory(s)' prompt to ask from the user.
 
-## SRC Dir
+### SRC Dir
 Here, we need a src dir to hand to CHP. This directory should contain (or recursively contain) all of the '.java' files that the user wants to analyze. We should use a 'select directory(s)' prompt to ask from the user.
 
-## Classpath
+### Classpath
 For a user to enter/select a classpath, we should give them three options:
 
 1. Use default
@@ -41,11 +44,15 @@ For a user to enter/select a classpath, we should give them three options:
             ```
     * Read contents of file to classpath string to avoid special casing '--classpath-file' flag
 
-# Project JSON Representation
+## Output
+
+**Project JSON:**
+
 ```
 {
   'classes': '/Users/user/test/target',
   'src': '/Users/user/test/src',
-  'classpath': '/Users/user/libs/junit.jar:/Users/user/test/target'
+  'classpath': '/Users/user/libs/junit.jar:/Users/user/test/target',
+  'data': undefined
 }
 ```
