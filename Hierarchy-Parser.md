@@ -10,6 +10,22 @@ To create hierarchy data from given classes and Javap data.
 For each method in each class, run call-hierarchy-printer and parse the output into the JSON object.
 <br/>
 
+# call-hierarchy-printer
+
+To execute:
+```
+java -jar "<CHP_JAR>" -m <METHOD> -s "<SRC_DIRS>" -c "<CLASSPATH>"
+```
+## Format
+* **CHP_JAR** - app/hierarchy-parser/org.chp-1.0.jar
+* **METHOD** - example: test.ArrayOperations.main
+* **SRC_DIRS** - directories separated by spaces (NOTE: if space is present in path, replace with '\ ')
+* **CLASSPATH** - paths separated by ':' character (NOTE: each dir in classpath must only contain '.class' files)
+  - For each directory, we need to make a copy of each '.class' file and its directory structure.
+  - Store in '$APP_PATH$/stor/baseDir/subDir/...'
+
+<br/>
+
 # Input/Output
 
 ## Input
@@ -61,22 +77,6 @@ Method call hierarchy callees of test.ArrayOperations.main(java.lang.String[])
 
 ## Output
 Fill JSON class objects with method callees array. Each method should display in the order that it was printed. (duplicates?)
-<br/>
-
-# call-hierarchy-printer
-
-To execute:
-```
-java -jar "<CHP_JAR>" -m <METHOD> -s "<SRC_DIRS>" -c "<CLASSPATH>"
-```
-## Format
-* **CHP_JAR** - app/hierarchy-parser/org.chp-1.0.jar
-* **METHOD** - example: test.ArrayOperations.main
-* **SRC_DIRS** - directories separated by spaces (NOTE: if space is present in path, replace with '\ ')
-* **CLASSPATH** - paths separated by ':' character (NOTE: each dir in classpath must only contain '.class' files)
-  - For each directory, we need to make a copy of each '.class' file and its directory structure.
-  - Store in '$APP_PATH$/stor/baseDir/subDir/...'
-
 <br/>
 
 # Parsing CHP Ouput
