@@ -53,6 +53,46 @@ For a user to enter/select a classpath, we should give them three options:
   'classes': '/Users/user/test/target',
   'src': '/Users/user/test/src',
   'classpath': '/Users/user/libs/junit.jar:/Users/user/test/target',
-  'data': undefined
+  'data':
+    [
+      {
+        "file": "/Users/brianbush/Desktop/lab3 test/RandomNumber.class",
+        "filebase": "RandomNumber.class",
+        "src": "RandomNumber.java",
+        "name": "test.RandomNumber",
+        "package": "test",
+        "attributes": {
+          "visibility": "public",
+          "abstract": false,
+          "final": false,
+          "strictfp": false,
+          "interface": false
+        },
+        "methods": [
+          {
+            "name": "randomInt",
+            "returnType": "int",
+            "args": [
+              "int",
+              "int"
+            ],
+            "callees": [],
+            "attributes": {
+              "visibility": "public",
+              "abstract": false,
+              "static": true,
+              "final": false,
+              "native": false,
+              "strictfp": false,
+              "synchronized": false
+            }
+          }
+        ],
+        "subclasses": [
+           ...
+        ]
+      },
+      ...
+    ]
 }
 ```
