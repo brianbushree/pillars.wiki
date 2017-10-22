@@ -43,3 +43,12 @@ Timer t = new Timer("process");
 queueProcessingManager.process(queueProcessingManager.getFactory().Package().getRootPackage().getPackages());
 t.cancel();
 ```
+
+## 'Class#method' to 'Class.method'
+
+After porting to the newest version of Spoon, I noticed that it began using a '#' to indicate where the package name stops and the method name begins.
+
+With the other regex already implemented, I decided to just run a simple replace:
+```
+executableReference.toString().replaceAll("#", ".");
+```
