@@ -4,4 +4,4 @@
 * [Project-Maker](project-maker)
 * [Javap-Parser](javap-parser)
 * [Hierarchy-parser](hierarchy-parser)
-  * [Call-hierarchy-printer] (call-hierarchy-printer)
+  * [Call-hierarchy-printer](call-hierarchy-printer)
