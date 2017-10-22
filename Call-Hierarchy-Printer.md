@@ -1,4 +1,4 @@
-# [ORIGINAL REPO](https://github.com/pbadenski/call-hierarchy-printer)
+# [Original Repo](https://github.com/pbadenski/call-hierarchy-printer)
 
 # My Edits
 
@@ -24,4 +24,22 @@ private List<String> applySrcFix(List<String> sourceFolders) {
     
     return newSrc;
 }
+```
+
+## Port to Spoon(v5.9.0)
+
+Since this program originally ran on Spoon(v2.3.1), it did not support Java 8.
+
+Now, with some simple replacements it supports Java 8.
+
+**Deprecated method:**
+```
+queueProcessingManager.process();
+```
+
+**Using v5.9.0:**
+```
+Timer t = new Timer("process");
+queueProcessingManager.process(queueProcessingManager.getFactory().Package().getRootPackage().getPackages());
+t.cancel();
 ```
