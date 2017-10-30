@@ -196,6 +196,9 @@ Method call hierarchy callees of test.GetInput.getInt(int, int)
 
 I was able to split the entire string by two newlines and process each method, looking for the entire signature followed by a newline. 
 
+## Remove Generics
+For both a method's name and signature (including parameters), all generics (< T, K >, <E>, ...) should be removed.
+
 ## Regular Expressions
 **Direct callees & avoid java:** ``/^\t((?!java)\S*(?:\(.+\))?)$/gm``
 
