@@ -52,3 +52,50 @@ With the other regex already implemented, I decided to just run a simple replace
 ```
 executableReference.toString().replaceAll("#", ".");
 ```
+
+## Support for Multiple Methods
+I added support for multiple methods in a single execution using the "-M" flag:
+```
+java -jar "<CHP_JAR>" -M "<METHOD1> <METHOD2>" -s "<SRC_DIRS>" -c "<CLASSPATH>"
+```
+
+This essentially intercepts the program arguments, creates new String[](s) for necessary methods, and parses/runs each method as normal in the main(). 
+
+### Runtime improvements
+I was able to speed up the runtime of multiple method execution...
+
+I tested the same method 4 times in an execution series...
+```
+$ time /bin/sh -c 'java -jar hierarchy-parser/org.chp-1.0.jar -m test.GetInput.getStr -s "/Users/user/Pillars/tests/lab3\ test" -c "/Users/user/Pillars/pillars/stor/lab3 test:";java -jar hierarchy-parser/org.chp-1.0.jar -m test.GetInput.getStr -s "/Users/user/Pillars/tests/lab3\ test" -c "/Users/user/Pillars/pillars/stor/lab3 test:";java -jar hierarchy-parser/org.chp-1.0.jar -m test.GetInput.getStr -s "/Users/user/Pillars/tests/lab3\ test" -c "/Users/user/Pillars/pillars/stor/lab3 test:";java -jar hierarchy-parser/org.chp-1.0.jar -m test.GetInput.getStr -s "/Users/user/Pillars/tests/lab3\ test" -c "/Users/user/Pillars/pillars/stor/lab3 test:"'
+Method call hierarchy callees of test.GetInput.getStr()
+	java.util.Scanner.Scanner(java.io.InputStream)
+	java.util.Scanner.nextLine()
+	java.lang.String.length()
+	java.io.PrintStream.print(java.lang.String)
+	java.util.Scanner.nextLine()
+
+...
+
+real	0m4.026s
+user	0m7.114s
+sys	0m0.557s
+```
+
+Then, with the new "-M" feature...
+```
+$ time java -jar hierarchy-parser/org.chp-1.0.jar -M "test.GetInput.getStr test.GetInput.getStr test.GetInput.getStr test.GetInput.getStr" -s "/Users/user/Pillars/tests/lab3\ test" -c "/Users/user/Pillars/pillars/stor/lab3 test:"
+Method call hierarchy callees of test.GetInput.getStr()
+	java.util.Scanner.Scanner(java.io.InputStream)
+	java.util.Scanner.nextLine()
+	java.lang.String.length()
+	java.io.PrintStream.print(java.lang.String)
+	java.util.Scanner.nextLine()
+
+...
+
+real	0m1.599s
+user	0m3.614s
+sys	0m0.233s
+```
+
+It seems to have increased runtime by a factor of ~2. Since the actual java code isn't much different, this acceleration is probably due to the overhead of creating multiple JVMs.
