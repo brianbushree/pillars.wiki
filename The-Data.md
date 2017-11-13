@@ -113,7 +113,7 @@ Our data-map:
 }
 ```
 
-Then, we can arbitrarily use the id to describe the position in the table and use the 'ref' value to reference the corresponding method in the data-map. 
+Then, we can arbitrarily use the id to describe the position in the table and use the 'ref' value to reference the corresponding method in the data-map. Notice, we are simply incrementing the id value as we add a node and placing using the prefix.
 
 Our hierarchy:
 ```
