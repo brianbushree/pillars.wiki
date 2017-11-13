@@ -77,4 +77,51 @@ root.a.c, 2
 root.b.d, 2
 ```
 
-My approach
+and parsed using:
+```
+// setup hierarchy format
+var stratify = d3.stratify()
+  .id(function(d) { return d.id; })
+  .parentId(function(d) {
+    return d.id.substring(0, d.id.lastIndexOf("."));
+  });
+
+// convert csv into hierarchy
+var root = stratify(data);
+```
+
+### Problem
+[d3.stratify()](https://github.com/d3/d3-hierarchy/blob/master/README.md#stratify) requires that all ids be unique. Our data, however, can have duplicate method calls on the same level. This requires a slightly less straightforward approach.
+
+### My approach
+Using the proposed dictionary we can reference each method with an index. 
+
+Our data-map:
+```
+{
+    0: {
+       'sig': 'TestClass.main',
+        ...
+       'callees': ['TestClass.exec'] 
+    },
+    1: {
+       'sig': 'TestClass.exec',
+        ...
+       'callees': [ ... ] 
+    },
+   ...
+}
+```
+
+Then, we can arbitrarily use the id to describe the position in the table and use the 'ref' value to reference the corresponding method in the data-map. 
+
+Our hierarchy:
+```
+id, ref
+0, 0
+0.1, 1
+0.2, 1
+0.1.3, 3
+```
+
+In this example, we would have a duplicate method call on the second-level of the hierarchy with node '0.1' and '0.2' both referencing node '1' in the dictionary. 
