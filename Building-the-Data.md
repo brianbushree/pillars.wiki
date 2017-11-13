@@ -64,3 +64,17 @@ Not very intuitive or easily accessible data structure.
 
 #### Cons
 Minimizes space.
+
+## D3 Stratify Format
+This some sample data that can be handed to [d3.stratify()](https://github.com/d3/d3-hierarchy/blob/master/README.md#stratify):
+
+```
+id, value
+root, 0
+root.a, 1
+root.b, 1
+root.a.c, 2
+root.b.d, 2
+```
+
+My approach
