@@ -22,10 +22,10 @@ In our case, in order to visualize call hierarchy we need the user to define a '
 ```
 
 #### Pros
-Very intuitive, easily accessible data structure.
+* Very intuitive, easily accessible data structure.
 
 #### Cons
-When a method is called by multiple (let's say five) other methods, there are multiple (five) copies of the attributes
+* When a method is called by multiple (let's say five) other methods, there are multiple (five) copies of the attributes
 
 ### Idea2:
 Here is our hierarchy:
@@ -45,12 +45,12 @@ Here is our hierarchy:
 Here is our data-map:
 ```
 {
-    0: {
+    key0: {
        'sig': 'TestClass.main',
         ...
        'callees': ['TestClass.exec'] 
     },
-    1: {
+    key1: {
        'sig': 'TestClass.exec',
         ...
        'callees': [ ... ] 
@@ -60,10 +60,11 @@ Here is our data-map:
 ```
 
 #### Pros
-Not very intuitive or easily accessible data structure.
+* Minimizes space. Each method object is only stored in one location. 
 
 #### Cons
-Minimizes space.
+* Multiple data files.
+* The data must be de-referenced from the map.
 
 ## D3 Stratify Format
 This some sample data that can be handed to [d3.stratify()](https://github.com/d3/d3-hierarchy/blob/master/README.md#stratify):
@@ -99,13 +100,18 @@ Using the proposed dictionary we can reference each method with an index.
 Our data-map:
 ```
 {
-    0: {
-       'sig': 'TestClass.main',
+    'TestClass.main(String[])': {
+       'sig': 'TestClass.main(String[])',
         ...
-       'callees': ['TestClass.exec'] 
+       'callees': ['TestClass.exec()', 'TestClass.exec()', 'TestClass.wait()'] 
     },
-    1: {
-       'sig': 'TestClass.exec',
+    'TestClass.exec()': {
+       'sig': 'TestClass.exec()',
+        ...
+       'callees': [ ... ] 
+    },
+    'TestClass.wait()': {
+       'sig': 'TestClass.wait()',
         ...
        'callees': [ ... ] 
     },
@@ -118,10 +124,47 @@ Then, we can arbitrarily use the id to describe the position in the table and us
 Our hierarchy:
 ```
 id, ref
-0, 0
-0.1, 1
-0.2, 1
-0.1.3, 3
+0, 'TestClass.main(String[])'
+0.1, 'TestClass.exec()'
+0.2, 'TestClass.exec()'
+0.3, 'TestClass.wait()'
 ```
 
 In this example, we would have a duplicate method call on the second-level of the hierarchy with node '0.1' and '0.2' both referencing node '1' in the dictionary. 
+
+## Build once, or rebuild?
+We have two options. Build the hierarchy data: 
+* once before entering the visualization
+or
+* each time the user selects a new root that is higher in the tree (lower root can use same data)
+
+### One time
+This requires taking a slightly different approach with our hierarchy data...
+
+To assume that our user can choose any of our methods, let's say node 0 (our root), is a only placeholder. From this node, we would have as many children as total methods.
+
+Translated, our data from above would look something like this:
+```
+id, ref
+0, null
+0.1, 'TestClass.main(String[])'
+0.1.2, 'TestClass.exec()'
+0.1.3, 'TestClass.exec()'
+0.1.4, 'TestClass.wait()'
+```
+
+#### Pros
+* The visualization does not need to rebuild on any interaction.
+#### Cons
+* This will increase the size of the data. This causes stress on the browser.
+
+### Rebuild
+Each time the user selects a root that is higher in the tree than the current root, we would rebuild the dataset from our loaded project. 
+
+#### Pros
+* Keeps the data relatively light-weight
+
+#### Cons
+* Puts stress on the desktop-app
+* Requires IPC to send data
+* Must re-render the visualization
