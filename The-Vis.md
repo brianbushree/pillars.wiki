@@ -17,7 +17,7 @@ Scope by:
   - This would allow a user to specifically visualize methods in a given Class.
 
 ### When to build?
-At the moment, this happens before the visualization data is built. So, to change scope, a user must exit the visualization.
+At the moment, scoping happens before the visualization data is built. So, to change scope, a user must exit/reenter the visualization.
 
 This allows us to limit the data being passed into the actual visualization.
 
