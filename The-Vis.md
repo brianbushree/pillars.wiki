@@ -1,5 +1,3 @@
-## General Ideas
-
 ## Orientation
 We could decide to display our data horizontally (root on left) or vertically (root on top)...
 
@@ -13,14 +11,18 @@ Instead, we can use a focused/scoped approach for displaying sections of our dat
 Scope by:
 * **Method:**
   - This allows a user to (instead of viewing every possible method), select a specific method for a root node of the visualization.
-  - This happens before the visualization data is built. To change root a user must exit the visualization.
 
 * Class:
   - We could allow the user to select a specific class they would like to visualize.
   - This would allow a user to specifically visualize methods in a given Class.
 
+### When to build?
+At the moment, this happens before the visualization data is built. So, to change scope, a user must exit the visualization.
+
+This allows us to limit the data being passed into the actual visualization.
+
 ## Traversal
-We should allow users to interactively traverse down/up the hierarchy tree by click
+We should allow users to interactively traverse down/up the hierarchy tree by click.
   - This should be as seamless to the user as possible. (ie: don't rebuild the data each time)
   - When a user clicks on a child node, we focus on that node as the new root.
   - When a user clicks on the root node, we have two options:
@@ -37,6 +39,7 @@ Dendrograms seems to be the cleanest/easiest to follow hierarchy data on a small
 ## Color
 With each node, we should encode color. Is this visualization, color plays a large roll so its value should be based on the project's goal. 
 
+### Class
 I think that the most insightful information to convey here would be the **Class name**.
 
 Then, with each node we can easily see the Classes it interacts with. This would lead to insights based on our project's design. We could easily see how each method interacts with a subset of Classes.
@@ -48,8 +51,8 @@ So, nodes performing more work could have a greater radius/size.
 
 ### What is 'work'?
 * Work == Time ?
-  - Well, ultimately, the best representation would be time spent in a method.
+  - Well, ultimately, the best representation would be time spent in a method. (in milliseconds)
   - This is dynamic to runtime variables/environment. We don't have this data. (yet??)
 * Recursive count of java calls?
-  - This could be insignificant information
+  - This could be insightful information
   - But, one java call could potentially perform more 'work' than others
