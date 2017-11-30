@@ -6,7 +6,7 @@
   - This should be as seamless to the user as possible.
   - When a user clicks on a child node, we focus on that node as the new root.
   - When a user clicks on the root node, we have two options:
-     1. traverse upward one level -- That is, make the new root our current root's parent.
+     **1. traverse upward one level -- That is, make the new root our current root's parent.**
      2. traverse directly back to where they were before the click
 
 ## Shape
