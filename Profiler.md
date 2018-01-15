@@ -15,13 +15,14 @@ This way, instead of the data representing all possible method calls of inside a
 ## How?
 
 ### Threads!
-In multithreaded java code, new threads are executing simultaneously. To account for this, we need to be able to log multiple different events at once. We need an Logger instance for each thread. In addition, we can create a new file for each thread. In this case, the only thing that would need to be synchronized is the data structure holding the instances.
+In multithreaded java code, new threads are executing simultaneously. To account for this, we need to be able to log multiple different events at once. Therefore we need an logger instance for each thread. In addition, we can create a new file for each logger. In this case, the only thing that would need to be synchronized is the data structure holding the instances.
 
 ### Profile Logger
-Using a sort-of singleton design pattern, we can have use a synchronized Map<Long,ProfileLogger> representing an single instance per thread. Therefore calling getInstance() would return the appropriate instance of the logger.
+Using a sort-of singleton design pattern, we can have use a synchronized Map<Long,ProfileLogger> representing an single instance per thread. Therefore calling getInstance() would return the appropriate instance of the logger and by extension the appropriate log file.
 
 ### Javaagent Transformations
-Given a (uber)JAR file, and the names of the package(s) to track (not including 'java'), using a javaagent we can, at runtime, transform Class files. Using this technique, and the CtMethod.insertBefore() & CtMethod.insertAfter() we can simply use System.nanoTime() to time each method and log it in each the appropriate file. 
+Given an (uber)JAR file, and the names of the package(s) to track (not including 'java'), using a javaagent and javassist we can, at runtime, transform Class files. Using this technique, and javassist's CtMethod.insertBefore() & CtMethod.insertAfter() we can simply use System.nanoTime() to time each method and log each call in the appropriate file.
+
 
 
 
