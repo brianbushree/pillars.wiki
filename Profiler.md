@@ -25,7 +25,7 @@ Given an (uber)JAR file, and the names of the package(s) to track (not including
 
 ## Log Output
 
-### Filesnames
+### Filenames
 Filenames are named based on their thread-id. Loggers will always write to 'logger_profiler.out.$TID$'.
 
 Since java's main thread always starts at thread-id 1, we will always start with 'logger_profiler.out.1'.
