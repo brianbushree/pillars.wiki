@@ -1,5 +1,5 @@
 # Profiler 
-**Redesigned [Hierarchy Parser](https://github.com/brianbushree/pillars/wiki/hierarchy-parser)** to Profiler
+**Redesigned [Hierarchy Parser](https://github.com/brianbushree/pillars/wiki/hierarchy-parser)**
 
 **Eliminated need for [Call-Hierarchy-Printer](https://github.com/brianbushree/pillars/wiki/call-hierarchy-printer)**
 
