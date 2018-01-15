@@ -23,6 +23,60 @@ Using a sort-of singleton design pattern, we can have use a synchronized Map<Lon
 ### Javaagent Transformations
 Given an (uber)JAR file, and the names of the package(s) to track (not including 'java'), using a javaagent and javassist we can, at runtime, transform Class files. Using this technique, and javassist's CtMethod.insertBefore() & CtMethod.insertAfter() we can simply use System.nanoTime() to time each method and log each call in the appropriate file.
 
+## Log Output
 
+### Filesnames
+Filenames are named based on their thread-id. Loggers will always write to 'logger_profiler.out.$TID$'.
+
+Since java's main thread always starts at thread-id 1, we will always start with 'logger_profiler.out.1'.
+
+Here's example output of a simple multithreaded program:
+
+**logger_profiler.out.1:**
+
+```
+test.ArrayOperations.main(java.lang.String[]) : start
+	Thread.start() : start
+	Thread.start() : 9
+	Thread.start() : start
+	Thread.start() : 10
+	test.ArrayOperations.makeRandomArray(int,int,int) : start
+		test.RandomNumber.randomInt(int,int) : start
+		test.RandomNumber.randomInt(int,int) : 564179
+		test.RandomNumber.randomInt(int,int) : start
+		test.RandomNumber.randomInt(int,int) : 5625
+		test.RandomNumber.randomInt(int,int) : start
+		test.RandomNumber.randomInt(int,int) : 5377
+		test.RandomNumber.randomInt(int,int) : start
+		test.RandomNumber.randomInt(int,int) : 5205
+		test.RandomNumber.randomInt(int,int) : start
+	test.ArrayOperations.makeRandomArray(int,int,int) : 51936735
+	test.GetInput.getInt(int) : start
+	test.GetInput.getInt(int) : 3412711923
+test.ArrayOperations.main(java.lang.String[]) : 3497701557
+```
+
+**logger_profiler.out.9:**
+
+```
+test.ArrayOperations$1.run() : start
+	Thread.start() : start
+	Thread.start() : 11
+test.ArrayOperations$1.run() : 450360
+```
+
+**logger_profiler.out.10:**
+
+```
+test.ArrayOperations$2.run() : start
+test.ArrayOperations$2.run() : 377778
+```
+
+**logger_profiler.out.11:**
+
+```
+test.ArrayOperations$1$1.run() : start
+test.ArrayOperations$1$1.run() : 63604
+```
 
 
