@@ -28,6 +28,11 @@ Given an (uber)JAR file, and the names of the package(s) to track (not including
 ### Filenames
 Filenames are named based on their thread-id. Loggers will always write to 'logger_profiler.out.$TID$'.
 
+### Thread.start()
+Java allows us to start a thread using a instance call to Thread.start(). To include this call in the data, we must special case and specifically look for this java method. In the output, instead of including a time for this method's completion, let's just use a TID.
+
+So, in our final data format, we can treat Thread.start() similar to a method; having children calls. The only difference is, the child of a Thread.start() call will be located in a different file. 
+
 Since java's main thread always starts at thread-id 1, we will always start with 'logger_profiler.out.1'.
 
 Here's example output of a simple multithreaded program:
